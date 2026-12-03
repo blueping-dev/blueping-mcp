@@ -1,0 +1,62 @@
+{
+  "name": "blueping-mcp",
+  "version": "1.0.0",
+  "description": "Email inboxes for AI agents over MCP, run on your machine: Blueping's hosted email MCP server over stdio, for clients that start local servers. Create an agent inbox, read mail, wait for verification codes (OTP), send and reply.",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "email",
+    "inbox",
+    "ai-agents",
+    "agent-email",
+    "ai-agent-email",
+    "agent-inbox",
+    "email-mcp",
+    "mcp-email",
+    "verification-code",
+    "otp",
+    "claude",
+    "cursor",
+    "blueping"
+  ],
+  "homepage": "https://blueping.dev/agents",
+  "bugs": {
+    "url": "https://blueping.dev/support",
+    "email": "hello@blueping.dev"
+  },
+  "license": "MIT",
+  "author": "Blueping <hello@blueping.dev> (https://blueping.dev)",
+  "mcpName": "dev.blueping/email-inbox",
+  "type": "module",
+  "bin": {
+    "blueping-mcp": "dist/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/bridge.d.ts",
+      "default": "./dist/bridge.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "npm run typecheck && npm run build && node --test \"test/*.test.ts\"",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@types/node": "20.19.43",
+    "typescript": "7.0.2",
+    "zod": "4.6.7"
+  }
+}
